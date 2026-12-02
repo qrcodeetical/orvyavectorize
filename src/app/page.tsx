@@ -697,13 +697,7 @@ export default function Home() {
 
   // Download de elemento individual
   const baixarElemento = (nome: string, svg: string) => {
-    const blob = new Blob([svg], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${nome}.svg`
-    a.click()
-    URL.revokeObjectURL(url)
+    baixarBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${nome}.svg`)
   }
 
   const handleDrop = (e: React.DragEvent) => {
@@ -828,13 +822,7 @@ export default function Home() {
       }
     }
 
-    const blob = new Blob([svgFinal], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${nomeArquivo.replace(/\.[^.]+$/, '')}_vetorizado.svg`
-    a.click()
-    URL.revokeObjectURL(url)
+    baixarBlob(new Blob([svgFinal], { type: 'image/svg+xml;charset=utf-8' }), `${nomeArquivo.replace(/\.[^.]+$/, '')}_vetorizado.svg`)
   }
 
   // Exportar para PDF (SVG embedado em PDF)
@@ -986,13 +974,7 @@ export default function Home() {
     const novoSvg = svg.cloneNode(false) as SVGElement
     novoSvg.appendChild(layer.cloneNode(true))
     const serializer = new XMLSerializer()
-    const blob = new Blob([serializer.serializeToString(novoSvg)], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${nome}.svg`
-    a.click()
-    URL.revokeObjectURL(url)
+    baixarBlob(new Blob([serializer.serializeToString(novoSvg)], { type: 'image/svg+xml;charset=utf-8' }), `${nome}.svg`)
   }
 
   const toggleCamada = (nome: string) => {
@@ -3845,6 +3827,21 @@ function PaginaAdmin({ user }: { user: any }) {
 // ============================================================
 // PÁGINA: RECONSTRUIR IA (preview individual de cada etapa)
 // ============================================================
+// Dispara download de um Blob de forma compatível com iframes/navegadores (anexa o link ao DOM e adia o revoke)
+function baixarBlob(blob: Blob, nome: string) {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = nome
+  a.style.display = 'none'
+  document.body.appendChild(a)
+  a.click()
+  setTimeout(() => {
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }, 1000)
+}
+
 function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto: (m: any) => void }) {
   const [imagem, setImagem] = useState<string | null>(null)
   const [nomeArquivo, setNomeArquivo] = useState('')
@@ -3859,6 +3856,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
   const [previewExpandir, setPreviewExpandir] = useState<string | null>(null)
   const [previewRemoverFundo, setPreviewRemoverFundo] = useState<string | null>(null)
   const [previewFrontal, setPreviewFrontal] = useState<string | null>(null)
+  const [previewFlat, setPreviewFlat] = useState<string | null>(null)
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith('image/')) return
@@ -3894,6 +3892,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
           case 'expandir': setPreviewExpandir(data.editedImage); break
           case 'remover_fundo': setPreviewRemoverFundo(data.editedImage); break
           case 'imaginar_frontal': setPreviewFrontal(data.editedImage); break
+          case 'imaginar_flat': setPreviewFlat(data.editedImage); break
         }
         // Atualiza imagem principal para a editada
         setImagem(data.editedImage)
@@ -3978,18 +3977,13 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
     setPreviewExpandir(null)
     setPreviewRemoverFundo(null)
     setPreviewFrontal(null)
+    setPreviewFlat(null)
     setStep('upload')
   }
 
   const baixarSVG = () => {
     if (!resultado?.svg) return
-    const blob = new Blob([resultado.svg], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${nomeArquivo.replace(/\.[^.]+$/, '')}_flat_vector.svg`
-    a.click()
-    URL.revokeObjectURL(url)
+    baixarBlob(new Blob([resultado.svg], { type: 'image/svg+xml;charset=utf-8' }), `${nomeArquivo.replace(/\.[^.]+$/, '') || 'imagem'}_flat_vector.svg`)
   }
 
   const baixarPDF = async () => {
@@ -4139,6 +4133,13 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
                   preview={previewFrontal}
                   icon={Sparkles}
                   desc="Foto de lado → endireita + melhora"
+                />
+                <PreviewCard
+                  titulo="Imaginar vetor flat"
+                  operacao="imaginar_flat"
+                  preview={previewFlat}
+                  icon={Palette}
+                  desc="Redesenha como vetor flat 2D · cores uniformes, sem gradiente"
                 />
               </div>
             </div>
@@ -4433,13 +4434,7 @@ function ExtratorStampLabStyle({
   }
 
   const baixarElemento = (nome: string, svg: string) => {
-    const blob = new Blob([svg], { type: 'image/svg+xml' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${nome}.svg`
-    a.click()
-    URL.revokeObjectURL(url)
+    baixarBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${nome}.svg`)
   }
 
   const categorias = elementos.reduce((acc, el) => {
