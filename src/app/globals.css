@@ -4,10 +4,30 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-orvya-navy-50: var(--orvya-navy-50);
+  --color-orvya-navy-100: var(--orvya-navy-100);
+  --color-orvya-navy-200: var(--orvya-navy-200);
+  --color-orvya-navy-300: var(--orvya-navy-300);
+  --color-orvya-navy-400: var(--orvya-navy-400);
+  --color-orvya-navy-500: var(--orvya-navy-500);
+  --color-orvya-navy-600: var(--orvya-navy-600);
+  --color-orvya-navy-700: var(--orvya-navy-700);
+  --color-orvya-navy-800: var(--orvya-navy-800);
+  --color-orvya-navy-900: var(--orvya-navy-900);
+  --color-orvya-cyan-50: var(--orvya-cyan-50);
+  --color-orvya-cyan-100: var(--orvya-cyan-100);
+  --color-orvya-cyan-200: var(--orvya-cyan-200);
+  --color-orvya-cyan-300: var(--orvya-cyan-300);
+  --color-orvya-cyan-400: var(--orvya-cyan-400);
+  --color-orvya-cyan-500: var(--orvya-cyan-500);
+  --color-orvya-cyan-600: var(--orvya-cyan-600);
+  --color-orvya-cyan-700: var(--orvya-cyan-700);
+  --color-orvya-cyan-800: var(--orvya-cyan-800);
+  --color-orvya-cyan-900: var(--orvya-cyan-900);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,8 +71,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: var(--orvya-navy-700);
+  --primary-foreground: #FFFFFF;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -62,7 +82,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: var(--orvya-cyan-500);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
