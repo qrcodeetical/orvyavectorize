@@ -1012,7 +1012,7 @@ export default function Home() {
         {/* Logo */}
         <div className="p-4 border-b border-zinc-800">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-#00AFEF flex items-center justify-center">
+            <div className="w-8 h-8 rounded bg-orvya-cyan-500 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -1027,7 +1027,7 @@ export default function Home() {
           <div className="p-3 border-b border-zinc-800">
             <div className="bg-zinc-800 rounded p-2">
               <div className="text-[10px] text-zinc-500 uppercase">Créditos</div>
-              <div className="text-lg font-bold text-#00B5EE">
+              <div className="text-lg font-bold text-orvya-cyan-400">
                 {user.plano === 'mensal' || user.plano === 'anual'
                   ? '∞'
                   : user.credits}
@@ -1061,7 +1061,7 @@ export default function Home() {
                 onClick={() => setPaginaAtiva(item.id as any)}
                 className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors ${
                   ativo
-                    ? 'bg-var(--orvya-accent)/10 text-#00B5EE border-r-2 border-#00AFEF'
+                    ? 'bg-orvya-cyan-500/10 text-orvya-cyan-400 border-r-2 border-orvya-cyan-500'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
                 }`}
               >
@@ -1098,7 +1098,7 @@ export default function Home() {
               <Button
                 onClick={() => setModalAberto('registro')}
                 size="sm"
-                className="w-full bg-#00AFEF hover:bg-#0090CC text-white text-xs h-8"
+                className="w-full bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white text-xs h-8"
               >
                 <UserPlus className="w-3.5 h-3.5 mr-1.5" />
                 Criar conta
@@ -1140,7 +1140,7 @@ export default function Home() {
           {user && (
             <Badge
               variant="outline"
-              className="border-var(--orvya-accent)/40 text-#40C2F0 bg-var(--orvya-accent)/10"
+              className="border-orvya-cyan-500/40 text-orvya-cyan-300 bg-orvya-cyan-500/10"
             >
               <Coins className="w-3 h-3 mr-1" />
               {user.plano === 'mensal' || user.plano === 'anual'
@@ -1152,7 +1152,7 @@ export default function Home() {
             <Button
               onClick={() => setModalAberto('planos')}
               size="sm"
-              className="bg-#00AFEF hover:bg-#0090CC text-white text-xs h-8"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white text-xs h-8"
             >
               <ShoppingCart className="w-3.5 h-3.5 mr-1" />
               Assinar plano
@@ -1203,7 +1203,7 @@ export default function Home() {
           <div
             className={`flex-1 rounded-lg border-2 border-dashed transition-colors flex items-center justify-center relative overflow-hidden ${
               dragOver
-                ? 'border-#00AFEF bg-var(--orvya-accent)/5'
+                ? 'border-orvya-cyan-500 bg-orvya-cyan-500/5'
                 : 'border-zinc-700 bg-zinc-900'
             }`}
             onDrop={handleDrop}
@@ -1226,7 +1226,7 @@ export default function Home() {
                 </p>
                 <Button
                   onClick={() => inputRef.current?.click()}
-                  className="bg-#00AFEF hover:bg-#0090CC text-white"
+                  className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
                 >
                   <FileImage className="w-4 h-4 mr-2" />
                   Selecionar imagem
@@ -1264,8 +1264,8 @@ export default function Home() {
                 <div className="absolute bottom-2 left-2 text-xs text-zinc-400 bg-zinc-900/80 px-2 py-1 rounded flex items-center gap-2">
                   <span>{nomeArquivo}</span>
                   {analiseAndamento && (
-                    <span className="text-#00B5EE flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-#00B5EE animate-pulse" />
+                    <span className="text-orvya-cyan-400 flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-orvya-cyan-400 animate-pulse" />
                       analisando...
                     </span>
                   )}
@@ -1274,20 +1274,20 @@ export default function Home() {
                       <span className="text-zinc-600">·</span>
                       <span className="text-zinc-300">{analise.dimensoes.width}×{analise.dimensoes.height}px</span>
                       <span className="text-zinc-600">·</span>
-                      <span className="text-#00B5EE font-medium">{analise.coresUnicas} cores detectadas</span>
+                      <span className="text-orvya-cyan-400 font-medium">{analise.coresUnicas} cores detectadas</span>
                     </>
                   )}
                 </div>
 
                 {/* Card de sugestão de configuração + paleta + slider tolerância */}
                 {analise && !sugestaoAceita && !analiseAndamento && (
-                  <div className="absolute bottom-12 left-2 right-2 max-w-lg mx-auto bg-zinc-900/95 border border-var(--orvya-accent)/40 rounded-lg p-3 backdrop-blur">
+                  <div className="absolute bottom-12 left-2 right-2 max-w-lg mx-auto bg-zinc-900/95 border border-orvya-cyan-500/40 rounded-lg p-3 backdrop-blur">
                     <div className="flex items-start gap-2 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-var(--orvya-accent)/20 flex items-center justify-center flex-shrink-0">
-                        <Sparkles className="w-4 h-4 text-#00B5EE" />
+                      <div className="w-7 h-7 rounded-full bg-orvya-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                        <Sparkles className="w-4 h-4 text-orvya-cyan-400" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs font-medium text-#40C2F0 mb-1">
+                        <div className="text-xs font-medium text-orvya-cyan-300 mb-1">
                           Análise · {analise.coresUnicas} cores principais detectadas
                         </div>
                         <div className="text-[11px] text-zinc-300 leading-relaxed mb-2">
@@ -1313,7 +1313,7 @@ export default function Home() {
                             <span className="text-[10px] text-zinc-400 uppercase">
                               Tolerância de mescla
                             </span>
-                            <span className="text-xs font-mono text-#00B5EE">
+                            <span className="text-xs font-mono text-orvya-cyan-400">
                               {Math.round(config.tolCor * 100)}%
                             </span>
                           </div>
@@ -1329,7 +1329,7 @@ export default function Home() {
                               // Re-analisa com nova tolerância
                               if (imagem) analisarImagem(imagem, newTol)
                             }}
-                            className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-#00AFEF"
+                            className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-orvya-cyan-500"
                           />
                           <div className="flex justify-between text-[9px] text-zinc-500 mt-0.5">
                             <span>1% (preciso)</span>
@@ -1340,7 +1340,7 @@ export default function Home() {
                           <Button
                             onClick={aceitarSugestao}
                             size="sm"
-                            className="h-7 px-3 text-xs bg-#00AFEF hover:bg-#0090CC text-white"
+                            className="h-7 px-3 text-xs bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
                           >
                             Aplicar sugestão
                           </Button>
@@ -1375,7 +1375,7 @@ export default function Home() {
                       onClick={() => setModoComparacao(!modoComparacao)}
                       className={`flex items-center gap-1.5 px-2 py-1 rounded transition-colors ${
                         modoComparacao
-                          ? 'bg-var(--orvya-accent)/20 text-#40C2F0'
+                          ? 'bg-orvya-cyan-500/20 text-orvya-cyan-300'
                           : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
                       }`}
                       title="Alternar comparação lado-a-lado"
@@ -1424,7 +1424,7 @@ export default function Home() {
                   )}
                   <div className={`h-full flex flex-col ${modoComparacao ? 'flex-1' : 'w-full'}`}>
                     {modoComparacao && (
-                      <div className="text-[10px] text-#00B5EE mb-1 text-center uppercase tracking-wider font-medium">
+                      <div className="text-[10px] text-orvya-cyan-400 mb-1 text-center uppercase tracking-wider font-medium">
                         Vetorizado · {resultado.estatisticas.camadas} camadas
                       </div>
                     )}
@@ -1449,10 +1449,10 @@ export default function Home() {
 
                 {/* Estatísticas no rodapé */}
                 <div className="text-xs text-zinc-400 bg-zinc-950 px-3 py-1.5 rounded flex justify-center gap-4">
-                  <span><span className="text-#00B5EE font-medium">{resultado.estatisticas.camadas}</span> camadas</span>
-                  <span><span className="text-#00B5EE font-medium">{resultado.estatisticas.objetos}</span> objetos</span>
-                  <span><span className="text-#00B5EE font-medium">{resultado.estatisticas.blocos}</span> blocos</span>
-                  <span><span className="text-#00B5EE font-medium">{(resultado.estatisticas.tempoMs / 1000).toFixed(1)}s</span></span>
+                  <span><span className="text-orvya-cyan-400 font-medium">{resultado.estatisticas.camadas}</span> camadas</span>
+                  <span><span className="text-orvya-cyan-400 font-medium">{resultado.estatisticas.objetos}</span> objetos</span>
+                  <span><span className="text-orvya-cyan-400 font-medium">{resultado.estatisticas.blocos}</span> blocos</span>
+                  <span><span className="text-orvya-cyan-400 font-medium">{(resultado.estatisticas.tempoMs / 1000).toFixed(1)}s</span></span>
                 </div>
               </div>
             )}
@@ -1460,7 +1460,7 @@ export default function Home() {
             {/* Loading overlay */}
             {processando && (
               <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 border-4 border-zinc-700 border-t-#00AFEF rounded-full animate-spin" />
+                <div className="w-12 h-12 border-4 border-zinc-700 border-t-orvya-cyan-500 rounded-full animate-spin" />
                 <p className="text-sm text-zinc-300">{statusMsg}</p>
                 <div className="w-64">
                   <Progress value={progresso} className="h-1" />
@@ -1495,7 +1495,7 @@ export default function Home() {
               onClick={() => setAbaAtiva('parametros')}
               className={`flex-1 px-3 py-3 text-xs font-medium flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                 abaAtiva === 'parametros'
-                  ? 'border-#00AFEF text-#00B5EE'
+                  ? 'border-orvya-cyan-500 text-orvya-cyan-400'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -1506,7 +1506,7 @@ export default function Home() {
               onClick={() => setAbaAtiva('extrair')}
               className={`flex-1 px-3 py-3 text-xs font-medium flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                 abaAtiva === 'extrair'
-                  ? 'border-#00AFEF text-#00B5EE'
+                  ? 'border-orvya-cyan-500 text-orvya-cyan-400'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -1522,7 +1522,7 @@ export default function Home() {
               onClick={() => setAbaAtiva('camadas')}
               className={`flex-1 px-3 py-3 text-xs font-medium flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
                 abaAtiva === 'camadas'
-                  ? 'border-#00AFEF text-#00B5EE'
+                  ? 'border-orvya-cyan-500 text-orvya-cyan-400'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -1544,7 +1544,7 @@ export default function Home() {
                   <Button
                     onClick={() => executar('vetorizar')}
                     disabled={!imagem || processando}
-                    className="w-full h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold text-sm"
+                    className="w-full h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold text-sm"
                   >
                     <Wand2 className="w-4 h-4 mr-2" />
                     ORVYA VETORIZAR
@@ -1602,7 +1602,7 @@ export default function Home() {
                         disabled={!imagem || editandoImagem}
                         className="p-2 rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-xs text-zinc-200 transition-colors disabled:opacity-50 flex flex-col items-center gap-1"
                       >
-                        <Maximize2 className="w-4 h-4 text-#00B5EE" />
+                        <Maximize2 className="w-4 h-4 text-orvya-cyan-400" />
                         <span>Melhorar qualidade</span>
                         <span className="text-[9px] text-zinc-500">Upscale 4x + IA</span>
                       </button>
@@ -1611,7 +1611,7 @@ export default function Home() {
                         disabled={!imagem || editandoImagem}
                         className="p-2 rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-xs text-zinc-200 transition-colors disabled:opacity-50 flex flex-col items-center gap-1"
                       >
-                        <Wand2 className="w-4 h-4 text-#00B5EE" />
+                        <Wand2 className="w-4 h-4 text-orvya-cyan-400" />
                         <span>Corrigir detalhes</span>
                         <span className="text-[9px] text-zinc-500">Reconstrói áreas</span>
                       </button>
@@ -1620,7 +1620,7 @@ export default function Home() {
                         disabled={!imagem || editandoImagem}
                         className="p-2 rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-xs text-zinc-200 transition-colors disabled:opacity-50 flex flex-col items-center gap-1"
                       >
-                        <Columns2 className="w-4 h-4 text-#00B5EE" />
+                        <Columns2 className="w-4 h-4 text-orvya-cyan-400" />
                         <span>Expandir imagem</span>
                         <span className="text-[9px] text-zinc-500">Estende bordas</span>
                       </button>
@@ -1629,7 +1629,7 @@ export default function Home() {
                         disabled={!imagem || editandoImagem}
                         className="p-2 rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-xs text-zinc-200 transition-colors disabled:opacity-50 flex flex-col items-center gap-1"
                       >
-                        <Scissors className="w-4 h-4 text-#00B5EE" />
+                        <Scissors className="w-4 h-4 text-orvya-cyan-400" />
                         <span>Remover fundo</span>
                         <span className="text-[9px] text-zinc-500">Isola sujeito</span>
                       </button>
@@ -1638,7 +1638,7 @@ export default function Home() {
                         disabled={!imagem || editandoImagem}
                         className="p-2 rounded bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-xs text-zinc-200 transition-colors disabled:opacity-50 flex flex-col items-center gap-1"
                       >
-                        <Sparkles className="w-4 h-4 text-#00B5EE" />
+                        <Sparkles className="w-4 h-4 text-orvya-cyan-400" />
                         <span>Imaginar frontal</span>
                         <span className="text-[9px] text-zinc-500">Foto de lado → frente</span>
                       </button>
@@ -1653,8 +1653,8 @@ export default function Home() {
                       </button>
                     </div>
                     {editandoImagem && (
-                      <div className="flex items-center gap-2 text-[10px] text-#00B5EE">
-                        <div className="w-3 h-3 border-2 border-zinc-700 border-t-#00AFEF rounded-full animate-spin" />
+                      <div className="flex items-center gap-2 text-[10px] text-orvya-cyan-400">
+                        <div className="w-3 h-3 border-2 border-zinc-700 border-t-orvya-cyan-500 rounded-full animate-spin" />
                         Processando imagem...
                       </div>
                     )}
@@ -1792,7 +1792,7 @@ export default function Home() {
                           onClick={() => setFormatoAtivo(formato.id)}
                           className={`flex items-center justify-between px-3 py-2 rounded text-xs transition-colors border ${
                             ativo
-                              ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                              ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                               : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                           }`}
                         >
@@ -1820,7 +1820,7 @@ export default function Home() {
                       onClick={() => atualizarConfig({ fillMode: 'solid' })}
                       className={`p-2 rounded text-xs transition-colors border ${
                         config.fillMode === 'solid'
-                          ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                           : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                       }`}
                     >
@@ -1830,7 +1830,7 @@ export default function Home() {
                       onClick={() => atualizarConfig({ fillMode: 'gradient' })}
                       className={`p-2 rounded text-xs transition-colors border ${
                         config.fillMode === 'gradient'
-                          ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                           : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                       }`}
                     >
@@ -1849,7 +1849,7 @@ export default function Home() {
                       onClick={() => atualizarConfig({ partsMode: 'cutout' })}
                       className={`p-2 rounded text-xs transition-colors border ${
                         config.partsMode === 'cutout'
-                          ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                           : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                       }`}
                     >
@@ -1859,7 +1859,7 @@ export default function Home() {
                       onClick={() => atualizarConfig({ partsMode: 'layered' })}
                       className={`p-2 rounded text-xs transition-colors border ${
                         config.partsMode === 'layered'
-                          ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                           : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                       }`}
                     >
@@ -1885,7 +1885,7 @@ export default function Home() {
                         onClick={() => atualizarConfig({ groupMode: opt.value as any })}
                         className={`p-2 rounded text-xs transition-colors border ${
                           config.groupMode === opt.value
-                            ? 'bg-var(--orvya-accent)/10 border-#00AFEF text-#40C2F0'
+                            ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500 text-orvya-cyan-300'
                             : 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:bg-zinc-700'
                         }`}
                       >
@@ -1960,7 +1960,7 @@ export default function Home() {
                     <div className="grid grid-cols-3 gap-1">
                       <Button
                         onClick={baixarSvg}
-                        className="bg-#00AFEF hover:bg-#0090CC text-white"
+                        className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
                         size="sm"
                         title="Baixar SVG (compatível com CorelDRAW e Illustrator)"
                       >
@@ -2088,7 +2088,7 @@ export default function Home() {
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-zinc-100 flex items-center gap-2">
-                <Type className="w-5 h-5 text-#00AFEF" />
+                <Type className="w-5 h-5 text-orvya-cyan-500" />
                 Fonte Detectada
               </h2>
               <button
@@ -2102,7 +2102,7 @@ export default function Home() {
             {modalFonte.matches && modalFonte.matches.length > 0 ? (
               <>
                 <p className="text-sm text-zinc-400 mb-4">
-                  Encontradas <span className="text-#00B5EE font-medium">{modalFonte.totalFound}</span> fontes similares:
+                  Encontradas <span className="text-orvya-cyan-400 font-medium">{modalFonte.totalFound}</span> fontes similares:
                 </p>
 
                 {/* Lista de fontes detectadas */}
@@ -2112,14 +2112,14 @@ export default function Home() {
                       key={i}
                       className={`p-3 rounded border ${
                         i === 0
-                          ? 'bg-var(--orvya-accent)/10 border-#00AFEF'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500'
                           : 'bg-zinc-800 border-zinc-700'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           {i === 0 && (
-                            <Badge className="bg-#00AFEF text-white text-[9px]">
+                            <Badge className="bg-orvya-cyan-500 text-white text-[9px]">
                               MELHOR MATCH
                             </Badge>
                           )}
@@ -2145,7 +2145,7 @@ export default function Home() {
                         {/* Barra de similaridade */}
                         <div className="flex-1 h-1.5 bg-zinc-700 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-#00AFEF rounded-full"
+                            className="h-full bg-orvya-cyan-500 rounded-full"
                             style={{ width: `${match.similarity}%` }}
                           />
                         </div>
@@ -2154,7 +2154,7 @@ export default function Home() {
                             href={match.downloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-#00B5EE hover:text-#40C2F0"
+                            className="text-xs text-orvya-cyan-400 hover:text-orvya-cyan-300"
                           >
                             Download
                           </a>
@@ -2225,7 +2225,7 @@ function ParamSlider({
         max={max}
         step={step}
         onValueChange={(v) => onChange(v[0])}
-        className="[&_[role=slider]]:bg-#00AFEF [&_[role=slider]]:border-#00B5EE [&_[role=slider]]:h-4 [&_[role=slider]]:w-4 [&_.bg-primary]:bg-zinc-700"
+        className="[&_[role=slider]]:bg-orvya-cyan-500 [&_[role=slider]]:border-orvya-cyan-400 [&_[role=slider]]:h-4 [&_[role=slider]]:w-4 [&_.bg-primary]:bg-zinc-700"
       />
     </div>
   )
@@ -2276,7 +2276,7 @@ function ParamSliderComInput({
         </Label>
         <div className="flex items-center gap-1">
           {mostrarInfo && (
-            <span className="text-[10px] text-#00B5EE bg-var(--orvya-accent)/10 px-1.5 py-0.5 rounded">
+            <span className="text-[10px] text-orvya-cyan-400 bg-orvya-cyan-500/10 px-1.5 py-0.5 rounded">
               {mostrarInfo}
             </span>
           )}
@@ -2293,7 +2293,7 @@ function ParamSliderComInput({
                 ;(e.target as HTMLInputElement).blur()
               }
             }}
-            className="w-16 text-sm font-mono text-zinc-100 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700 focus:border-#00AFEF focus:outline-none text-right"
+            className="w-16 text-sm font-mono text-zinc-100 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700 focus:border-orvya-cyan-500 focus:outline-none text-right"
           />
         </div>
       </div>
@@ -2303,7 +2303,7 @@ function ParamSliderComInput({
         max={max}
         step={step}
         onValueChange={(v) => onChange(v[0])}
-        className="[&_[role=slider]]:bg-#00AFEF [&_[role=slider]]:border-#00B5EE [&_[role=slider]]:h-4 [&_[role=slider]]:w-4 [&_.bg-primary]:bg-zinc-700"
+        className="[&_[role=slider]]:bg-orvya-cyan-500 [&_[role=slider]]:border-orvya-cyan-400 [&_[role=slider]]:h-4 [&_[role=slider]]:w-4 [&_.bg-primary]:bg-zinc-700"
       />
     </div>
   )
@@ -2325,7 +2325,7 @@ function ToggleRow({
       <Switch
         checked={checked}
         onCheckedChange={onChange}
-        className="data-[state=checked]:bg-#00AFEF"
+        className="data-[state=checked]:bg-orvya-cyan-500"
       />
     </div>
   )
@@ -2371,12 +2371,12 @@ function AuthModal({
           <h2 className="text-xl font-bold text-zinc-100 flex items-center gap-2">
             {tipo === 'login' ? (
               <>
-                <LogIn className="w-5 h-5 text-#00AFEF" />
+                <LogIn className="w-5 h-5 text-orvya-cyan-500" />
                 Entrar
               </>
             ) : (
               <>
-                <UserPlus className="w-5 h-5 text-#00AFEF" />
+                <UserPlus className="w-5 h-5 text-orvya-cyan-500" />
                 Criar conta
               </>
             )}
@@ -2397,7 +2397,7 @@ function AuthModal({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-#00AFEF focus:outline-none"
+                className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-orvya-cyan-500 focus:outline-none"
                 placeholder="Seu nome"
               />
             </div>
@@ -2409,7 +2409,7 @@ function AuthModal({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-#00AFEF focus:outline-none"
+              className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-orvya-cyan-500 focus:outline-none"
               placeholder="voce@email.com"
             />
           </div>
@@ -2421,7 +2421,7 @@ function AuthModal({
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-#00AFEF focus:outline-none"
+              className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-zinc-100 focus:border-orvya-cyan-500 focus:outline-none"
               placeholder="Mínimo 6 caracteres"
             />
           </div>
@@ -2435,7 +2435,7 @@ function AuthModal({
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-#00AFEF hover:bg-#0090CC text-white"
+            className="w-full bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
           >
             {loading
               ? 'Carregando...'
@@ -2446,7 +2446,7 @@ function AuthModal({
 
           {tipo === 'registro' && (
             <p className="text-xs text-zinc-500 text-center">
-              Ao criar conta você ganha <span className="text-#00B5EE">5 créditos grátis</span> para testar
+              Ao criar conta você ganha <span className="text-orvya-cyan-400">5 créditos grátis</span> para testar
             </p>
           )}
         </form>
@@ -2457,7 +2457,7 @@ function AuthModal({
               <span className="text-zinc-400">Não tem conta?</span>{' '}
               <button
                 onClick={onSwitch}
-                className="text-#00B5EE hover:text-#40C2F0"
+                className="text-orvya-cyan-400 hover:text-orvya-cyan-300"
               >
                 Criar agora
               </button>
@@ -2467,7 +2467,7 @@ function AuthModal({
               <span className="text-zinc-400">Já tem conta?</span>{' '}
               <button
                 onClick={onSwitch}
-                className="text-#00B5EE hover:text-#40C2F0"
+                className="text-orvya-cyan-400 hover:text-orvya-cyan-300"
               >
                 Entrar
               </button>
@@ -2520,7 +2520,7 @@ function PlansModal({
         </div>
 
         {!user && (
-          <div className="mb-4 p-3 rounded bg-#1C1B38/30 border border-#353375/50 text-#80D3F5 text-sm">
+          <div className="mb-4 p-3 rounded bg-orvya-navy-900/30 border border-orvya-navy-700/50 text-orvya-cyan-200 text-sm">
             Faça login para comprar créditos.
           </div>
         )}
@@ -2537,7 +2537,7 @@ function PlansModal({
               key={plano.id}
               className={`border rounded-lg p-4 flex flex-col ${
                 plano.tipo === 'mensal' || plano.tipo === 'anual'
-                  ? 'border-var(--orvya-accent)/40 bg-var(--orvya-accent)/5'
+                  ? 'border-orvya-cyan-500/40 bg-orvya-cyan-500/5'
                   : 'border-zinc-700 bg-zinc-800/50'
               }`}
             >
@@ -2547,12 +2547,12 @@ function PlansModal({
                   <p className="text-xs text-zinc-400 mt-1">{plano.descricao}</p>
                 </div>
                 {plano.bonus && (
-                  <Badge className="bg-var(--orvya-accent)/20 text-#40C2F0 border-var(--orvya-accent)/30 text-[10px]">
+                  <Badge className="bg-orvya-cyan-500/20 text-orvya-cyan-300 border-orvya-cyan-500/30 text-[10px]">
                     {plano.bonus}
                   </Badge>
                 )}
               </div>
-              <div className="text-2xl font-bold text-#00B5EE my-3">
+              <div className="text-2xl font-bold text-orvya-cyan-400 my-3">
                 {plano.valorFormatado}
               </div>
               <div className="text-xs text-zinc-500 mb-3">
@@ -2563,7 +2563,7 @@ function PlansModal({
               <Button
                 onClick={() => onComprar(plano.id)}
                 disabled={!user || loading}
-                className="w-full mt-auto bg-#00AFEF hover:bg-#0090CC text-white disabled:opacity-50"
+                className="w-full mt-auto bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white disabled:opacity-50"
               >
                 {loading ? 'Carregando...' : 'Comprar via PIX'}
               </Button>
@@ -2638,7 +2638,7 @@ function PixModal({
             </p>
             <Button
               onClick={onClose}
-              className="bg-#00AFEF hover:bg-#0090CC text-white"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
             >
               Continuar
             </Button>
@@ -2647,7 +2647,7 @@ function PixModal({
           <>
             <div className="text-center mb-4">
               <div className="text-sm text-zinc-400">{pixData.plano.nome}</div>
-              <div className="text-3xl font-bold text-#00B5EE mt-1">
+              <div className="text-3xl font-bold text-orvya-cyan-400 mt-1">
                 R$ {pixData.valor}
               </div>
             </div>
@@ -2714,7 +2714,7 @@ function PixModal({
             )}
 
             <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
-              <div className="w-2 h-2 rounded-full bg-#00B5EE animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-orvya-cyan-400 animate-pulse" />
               Aguardando pagamento...
             </div>
 
@@ -2754,7 +2754,7 @@ function PaginaInicio({
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Hero */}
         <div className="text-center py-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-#00AFEF flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orvya-cyan-500 flex items-center justify-center">
             <Sparkles className="w-10 h-10 text-white" />
           </div>
           <h2 className="text-3xl font-bold mb-2">
@@ -2835,11 +2835,11 @@ function ToolCard({
   return (
     <button
       onClick={onClick}
-      className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 text-left hover:border-var(--orvya-accent)/50 hover:bg-zinc-800/50 transition-all group"
+      className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 text-left hover:border-orvya-cyan-500/50 hover:bg-zinc-800/50 transition-all group"
     >
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-lg bg-var(--orvya-accent)/10 flex items-center justify-center group-hover:bg-var(--orvya-accent)/20 transition-colors">
-          <Icon className="w-5 h-5 text-#00B5EE" />
+        <div className="w-10 h-10 rounded-lg bg-orvya-cyan-500/10 flex items-center justify-center group-hover:bg-orvya-cyan-500/20 transition-colors">
+          <Icon className="w-5 h-5 text-orvya-cyan-400" />
         </div>
         <div>
           <h3 className="font-medium text-sm">{title}</h3>
@@ -2910,7 +2910,7 @@ function PaginaUpscaler({
     <div className="flex-1 overflow-y-auto p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="text-center">
-          <Maximize2 className="w-12 h-12 mx-auto text-#00AFEF mb-3" />
+          <Maximize2 className="w-12 h-12 mx-auto text-orvya-cyan-500 mb-3" />
           <h2 className="text-2xl font-bold mb-1">Upscaler IA</h2>
           <p className="text-sm text-zinc-400">
             Aumente resolução da imagem até 4x com Real-ESRGAN
@@ -2921,7 +2921,7 @@ function PaginaUpscaler({
         {/* Upload */}
         {!imagem && (
           <div
-            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-var(--orvya-accent)/50 transition-colors"
+            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-orvya-cyan-500/50 transition-colors"
             onDrop={(e) => {
               e.preventDefault()
               const file = e.dataTransfer.files[0]
@@ -2943,7 +2943,7 @@ function PaginaUpscaler({
                 }
                 input.click()
               }}
-              className="bg-#00AFEF hover:bg-#0090CC text-white"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
             >
               Selecionar imagem
             </Button>
@@ -2959,7 +2959,7 @@ function PaginaUpscaler({
             <Button
               onClick={executar}
               disabled={processando}
-              className="w-full h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold"
+              className="w-full h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold"
             >
               {processando ? 'Processando...' : 'AUMENTAR RESOLUÇÃO (1 crédito)'}
             </Button>
@@ -2981,7 +2981,7 @@ function PaginaUpscaler({
                 download="upscaled.png"
                 className="flex-1"
               >
-                <Button className="w-full bg-#00AFEF hover:bg-#0090CC text-white">
+                <Button className="w-full bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white">
                   <Download className="w-4 h-4 mr-2" />
                   Baixar PNG
                 </Button>
@@ -3035,7 +3035,7 @@ function PaginaDetectorFonte({
     <div className="flex-1 overflow-y-auto p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="text-center">
-          <Type className="w-12 h-12 mx-auto text-#00AFEF mb-3" />
+          <Type className="w-12 h-12 mx-auto text-orvya-cyan-500 mb-3" />
           <h2 className="text-2xl font-bold mb-1">Detector de Fonte</h2>
           <p className="text-sm text-zinc-400">
             Identifique fontes a partir de imagens. WhatFontIs API (200 grátis/dia)
@@ -3045,7 +3045,7 @@ function PaginaDetectorFonte({
         {/* Upload */}
         {!imagem && (
           <div
-            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-var(--orvya-accent)/50 transition-colors"
+            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-orvya-cyan-500/50 transition-colors"
             onDrop={(e) => {
               e.preventDefault()
               const file = e.dataTransfer.files[0]
@@ -3067,7 +3067,7 @@ function PaginaDetectorFonte({
                 }
                 input.click()
               }}
-              className="bg-#00AFEF hover:bg-#0090CC text-white"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
             >
               Escolher imagem
             </Button>
@@ -3083,7 +3083,7 @@ function PaginaDetectorFonte({
             <Button
               onClick={detectarFonte}
               disabled={authLoading}
-              className="w-full h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold"
+              className="w-full h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold"
             >
               {authLoading ? 'Detectando...' : 'DETECTAR FONTE'}
             </Button>
@@ -3104,14 +3104,14 @@ function PaginaDetectorFonte({
                     key={i}
                     className={`p-3 rounded border ${
                       i === 0
-                        ? 'bg-var(--orvya-accent)/10 border-#00AFEF'
+                        ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500'
                         : 'bg-zinc-800 border-zinc-700'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-2">
                         {i === 0 && (
-                          <Badge className="bg-#00AFEF text-white text-[9px]">
+                          <Badge className="bg-orvya-cyan-500 text-white text-[9px]">
                             MELHOR MATCH
                           </Badge>
                         )}
@@ -3127,7 +3127,7 @@ function PaginaDetectorFonte({
                     <div className="flex items-center gap-2">
                       <div className="flex-1 h-1.5 bg-zinc-700 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-#00AFEF rounded-full"
+                          className="h-full bg-orvya-cyan-500 rounded-full"
                           style={{ width: `${match.similarity}%` }}
                         />
                       </div>
@@ -3136,7 +3136,7 @@ function PaginaDetectorFonte({
                           href={match.downloadUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-#00B5EE hover:text-#40C2F0"
+                          className="text-xs text-orvya-cyan-400 hover:text-orvya-cyan-300"
                         >
                           Download
                         </a>
@@ -3185,7 +3185,7 @@ function PaginaPlanos({
     <div className="flex-1 overflow-y-auto p-8">
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="text-center">
-          <CreditCard className="w-12 h-12 mx-auto text-#00AFEF mb-3" />
+          <CreditCard className="w-12 h-12 mx-auto text-orvya-cyan-500 mb-3" />
           <h2 className="text-2xl font-bold mb-1">Planos & Créditos</h2>
           <p className="text-sm text-zinc-400">
             Pague via PIX · Créditos nunca expiram
@@ -3193,13 +3193,13 @@ function PaginaPlanos({
         </div>
 
         {!user && (
-          <div className="bg-#1C1B38/30 border border-#353375/50 rounded-lg p-4 text-center">
-            <p className="text-#80D3F5 text-sm mb-3">
+          <div className="bg-orvya-navy-900/30 border border-orvya-navy-700/50 rounded-lg p-4 text-center">
+            <p className="text-orvya-cyan-200 text-sm mb-3">
               Faça login para comprar créditos
             </p>
             <Button
               onClick={() => setModalAberto('login')}
-              className="bg-#00AFEF hover:bg-#0090CC text-white"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white"
             >
               Entrar / Criar conta
             </Button>
@@ -3219,13 +3219,13 @@ function PaginaPlanos({
               key={plano.id}
               className={`border rounded-lg p-5 flex flex-col ${
                 plano.tipo === 'mensal' || plano.tipo === 'anual'
-                  ? 'border-var(--orvya-accent)/40 bg-var(--orvya-accent)/5'
+                  ? 'border-orvya-cyan-500/40 bg-orvya-cyan-500/5'
                   : 'border-zinc-700 bg-zinc-900'
               }`}
             >
               <h3 className="font-bold text-lg mb-1">{plano.nome}</h3>
               <p className="text-xs text-zinc-400 mb-3">{plano.descricao}</p>
-              <div className="text-3xl font-bold text-#00B5EE mb-1">
+              <div className="text-3xl font-bold text-orvya-cyan-400 mb-1">
                 {plano.valorFormatado}
               </div>
               {plano.precoPorImagem && (
@@ -3234,14 +3234,14 @@ function PaginaPlanos({
                 </div>
               )}
               {plano.bonus && (
-                <Badge className="bg-var(--orvya-accent)/20 text-#40C2F0 border-var(--orvya-accent)/30 text-[10px] mb-3 w-fit">
+                <Badge className="bg-orvya-cyan-500/20 text-orvya-cyan-300 border-orvya-cyan-500/30 text-[10px] mb-3 w-fit">
                   {plano.bonus}
                 </Badge>
               )}
               <Button
                 onClick={() => comprarPlano(plano.id)}
                 disabled={!user || authLoading}
-                className="w-full mt-auto bg-#00AFEF hover:bg-#0090CC text-white disabled:opacity-50"
+                className="w-full mt-auto bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white disabled:opacity-50"
               >
                 Comprar via PIX
               </Button>
@@ -3277,7 +3277,7 @@ function PaginaConfig({ provedoresStatus, user }: { provedoresStatus: any; user:
     <div className="flex-1 overflow-y-auto p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="text-center">
-          <Settings className="w-12 h-12 mx-auto text-#00AFEF mb-3" />
+          <Settings className="w-12 h-12 mx-auto text-orvya-cyan-500 mb-3" />
           <h2 className="text-2xl font-bold mb-1">Configurações</h2>
           <p className="text-sm text-zinc-400">
             {isAdmin ? 'Status das APIs e custos por imagem' : 'Preferências da conta'}
@@ -3318,7 +3318,7 @@ function PaginaConfig({ provedoresStatus, user }: { provedoresStatus: any; user:
               </div>
               <div className="bg-zinc-800/50 rounded p-2">
                 <div className="text-zinc-500">Preço cliente</div>
-                <div className="text-lg font-bold text-#00B5EE">R$ 1,00</div>
+                <div className="text-lg font-bold text-orvya-cyan-400">R$ 1,00</div>
               </div>
               <div className="bg-zinc-800/50 rounded p-2">
                 <div className="text-zinc-500">Lucro/imagem</div>
@@ -3342,11 +3342,11 @@ function PaginaConfig({ provedoresStatus, user }: { provedoresStatus: any; user:
             </div>
             <div className="flex justify-between">
               <span className="text-zinc-400">Plano:</span>
-              <span className="text-#00B5EE">{user?.plano || 'free'}</span>
+              <span className="text-orvya-cyan-400">{user?.plano || 'free'}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-zinc-400">Créditos:</span>
-              <span className="text-#00B5EE">{user?.credits || 0}</span>
+              <span className="text-orvya-cyan-400">{user?.credits || 0}</span>
             </div>
             {user?.planoAte && (
               <div className="flex justify-between">
@@ -3403,11 +3403,11 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
       {/* Hero */}
       <section className="relative py-20 px-8 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-#00AFEF flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-orvya-cyan-500 flex items-center justify-center">
             <Sparkles className="w-12 h-12 text-white" />
           </div>
           <h1 className="text-5xl font-bold mb-4">
-            ORVYA <span className="text-#00AFEF">VECTORIZER</span>
+            ORVYA <span className="text-orvya-cyan-500">VECTORIZER</span>
           </h1>
           <p className="text-xl text-zinc-400 mb-8">
             Transforme imagens geradas por IA em vetores editáveis de alta qualidade.
@@ -3417,7 +3417,7 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
             <Button
               onClick={onRegistro}
               size="lg"
-              className="bg-#00AFEF hover:bg-#0090CC text-white text-base h-12 px-8"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white text-base h-12 px-8"
             >
               Começar grátis
             </Button>
@@ -3452,8 +3452,8 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
               const Icon = s.icon
               return (
                 <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
-                  <div className="w-12 h-12 rounded-lg bg-var(--orvya-accent)/10 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-#00B5EE" />
+                  <div className="w-12 h-12 rounded-lg bg-orvya-cyan-500/10 flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6 text-orvya-cyan-400" />
                   </div>
                   <h3 className="font-bold text-lg mb-2">{s.title}</h3>
                   <p className="text-sm text-zinc-400">{s.desc}</p>
@@ -3476,7 +3476,7 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
               { num: '4', title: 'Baixe', desc: 'SVG, PDF ou AI com camadas separadas' },
             ].map((step) => (
               <div key={step.num} className="text-center">
-                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-#00AFEF flex items-center justify-center text-white font-bold text-lg">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-orvya-cyan-500 flex items-center justify-center text-white font-bold text-lg">
                   {step.num}
                 </div>
                 <h3 className="font-medium mb-1">{step.title}</h3>
@@ -3502,17 +3502,17 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
               <div
                 key={i}
                 className={`border rounded-lg p-4 text-center flex flex-col ${
-                  p.destaque ? 'border-#00AFEF bg-var(--orvya-accent)/5' : 'border-zinc-700 bg-zinc-900'
+                  p.destaque ? 'border-orvya-cyan-500 bg-orvya-cyan-500/5' : 'border-zinc-700 bg-zinc-900'
                 }`}
               >
                 {p.destaque && (
-                  <Badge className="bg-#00AFEF text-white mb-2 w-fit mx-auto">Mais popular</Badge>
+                  <Badge className="bg-orvya-cyan-500 text-white mb-2 w-fit mx-auto">Mais popular</Badge>
                 )}
                 {p.desconto && !p.destaque && (
                   <Badge className="bg-green-500/20 text-green-300 border-green-500/30 mb-2 w-fit mx-auto">{p.desconto}</Badge>
                 )}
                 <h3 className="font-bold text-base mb-1">{p.nome}</h3>
-                <div className="text-2xl font-bold text-#00B5EE mb-0.5">
+                <div className="text-2xl font-bold text-orvya-cyan-400 mb-0.5">
                   {p.preco}<span className="text-sm text-zinc-500">{p.periodo}</span>
                 </div>
                 <div className="text-xs text-zinc-300 mb-1">{p.creditos}</div>
@@ -3521,7 +3521,7 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
                 <Button
                   onClick={onRegistro}
                   size="sm"
-                  className={`mt-auto ${p.destaque ? 'bg-#00AFEF hover:bg-#0090CC text-white' : 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100'}`}
+                  className={`mt-auto ${p.destaque ? 'bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white' : 'bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100'}`}
                 >
                   Assinar
                 </Button>
@@ -3535,7 +3535,7 @@ function LandingPage({ onLogin, onRegistro }: { onLogin: () => void; onRegistro:
             <Button
               onClick={onRegistro}
               size="lg"
-              className="bg-#00AFEF hover:bg-#0090CC text-white text-base h-12 px-8"
+              className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white text-base h-12 px-8"
             >
               Começar agora
             </Button>
@@ -3595,7 +3595,7 @@ function PaginaAdmin({ user }: { user: any }) {
   if (loading) {
     return (
       <div className="flex-1 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-zinc-700 border-t-#00AFEF rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-zinc-700 border-t-orvya-cyan-500 rounded-full animate-spin" />
       </div>
     )
   }
@@ -3627,9 +3627,9 @@ function PaginaAdmin({ user }: { user: any }) {
                 R$ {stats.resumo.custoEstimadoAPIs.toFixed(2)}
               </div>
             </div>
-            <div className="bg-zinc-900 border border-var(--orvya-accent)/30 rounded-lg p-4 bg-var(--orvya-accent)/5">
+            <div className="bg-zinc-900 border border-orvya-cyan-500/30 rounded-lg p-4 bg-orvya-cyan-500/5">
               <div className="text-xs text-zinc-500 mb-1">Lucro Líquido</div>
-              <div className="text-2xl font-bold text-#00B5EE">
+              <div className="text-2xl font-bold text-orvya-cyan-400">
                 R$ {stats.resumo.lucroEstimado.toFixed(2)}
               </div>
               <div className="text-xs text-green-400">{stats.resumo.margem}% margem</div>
@@ -3645,7 +3645,7 @@ function PaginaAdmin({ user }: { user: any }) {
               {[
                 { label: 'Receita', valor: stats.resumo.receitaTotalReais, cor: 'bg-green-500', texto: 'text-green-400' },
                 { label: 'Gasto IA', valor: stats.resumo.custoEstimadoAPIs, cor: 'bg-red-500', texto: 'text-red-400' },
-                { label: 'Lucro', valor: stats.resumo.lucroEstimado, cor: 'bg-#00AFEF', texto: 'text-#00B5EE' },
+                { label: 'Lucro', valor: stats.resumo.lucroEstimado, cor: 'bg-orvya-cyan-500', texto: 'text-orvya-cyan-400' },
               ].map((item) => {
                 const maxVal = Math.max(stats.resumo.receitaTotalReais, 1)
                 const pct = (item.valor / maxVal) * 100
@@ -3669,9 +3669,9 @@ function PaginaAdmin({ user }: { user: any }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
             <h3 className="text-sm font-medium mb-2">Créditos vendidos</h3>
-            <div className="text-3xl font-bold text-#00B5EE">{stats?.resumo?.creditosVendidos || 0}</div>
+            <div className="text-3xl font-bold text-orvya-cyan-400">{stats?.resumo?.creditosVendidos || 0}</div>
             <div className="h-2 bg-zinc-800 rounded-full mt-2 overflow-hidden">
-              <div className="h-full bg-#00AFEF rounded-full" style={{ width: `${Math.min(((stats?.resumo?.creditosVendidos || 0) / Math.max(stats?.resumo?.creditosVendidos || 1, 1)) * 100, 100)}%` }} />
+              <div className="h-full bg-orvya-cyan-500 rounded-full" style={{ width: `${Math.min(((stats?.resumo?.creditosVendidos || 0) / Math.max(stats?.resumo?.creditosVendidos || 1, 1)) * 100, 100)}%` }} />
             </div>
           </div>
           <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
@@ -3693,7 +3693,7 @@ function PaginaAdmin({ user }: { user: any }) {
                 <div className="text-xs text-zinc-500">Free</div>
               </div>
               <div className="bg-zinc-800/50 rounded p-3 text-center">
-                <div className="text-2xl font-bold text-#00B5EE">{stats.clientsPorPlano.mensal}</div>
+                <div className="text-2xl font-bold text-orvya-cyan-400">{stats.clientsPorPlano.mensal}</div>
                 <div className="text-xs text-zinc-500">Mensal</div>
               </div>
               <div className="bg-zinc-800/50 rounded p-3 text-center">
@@ -3708,7 +3708,7 @@ function PaginaAdmin({ user }: { user: any }) {
         {provedoresStatus && (
           <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
             <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-#00AFEF" />
+              <TrendingUp className="w-4 h-4 text-orvya-cyan-500" />
               Status das APIs de IA
             </h3>
             <div className="grid grid-cols-2 gap-2 text-xs">
@@ -3750,11 +3750,11 @@ function PaginaAdmin({ user }: { user: any }) {
                   <tr key={c.id} className="border-b border-zinc-800/50">
                     <td className="py-2 pr-3 text-zinc-300">{c.email}</td>
                     <td className="py-2 pr-3">
-                      <Badge className={c.plano === 'mensal' || c.plano === 'anual' ? 'bg-var(--orvya-accent)/20 text-#40C2F0 border-var(--orvya-accent)/30' : 'bg-zinc-700 text-zinc-400'}>
+                      <Badge className={c.plano === 'mensal' || c.plano === 'anual' ? 'bg-orvya-cyan-500/20 text-orvya-cyan-300 border-orvya-cyan-500/30' : 'bg-zinc-700 text-zinc-400'}>
                         {c.plano}
                       </Badge>
                     </td>
-                    <td className="py-2 pr-3 text-#00B5EE">{c.credits}</td>
+                    <td className="py-2 pr-3 text-orvya-cyan-400">{c.credits}</td>
                     <td className="py-2 pr-3 text-blue-400">{c.totalUsado}</td>
                     <td className="py-2 pr-3 text-green-400">R$ {c.totalGastoReais.toFixed(2)}</td>
                     <td className="py-2 pr-3 text-zinc-500">{new Date(c.createdAt).toLocaleDateString('pt-BR')}</td>
@@ -3777,7 +3777,7 @@ function PaginaAdmin({ user }: { user: any }) {
                       ) : (
                         <button
                           onClick={() => { setAddCreditClient(c.id); setCreditosToAdd(10) }}
-                          className="text-#00B5EE hover:text-#40C2F0 text-[10px]"
+                          className="text-orvya-cyan-400 hover:text-orvya-cyan-300 text-[10px]"
                         >
                           + Créditos
                         </button>
@@ -3794,7 +3794,7 @@ function PaginaAdmin({ user }: { user: any }) {
         <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
           <h3 className="text-sm font-medium mb-3">Configuração das APIs</h3>
           <p className="text-xs text-zinc-500 mb-3">
-            Para alterar as chaves das APIs, edite o arquivo <code className="text-#00B5EE">.env.local</code> no servidor e reinicie.
+            Para alterar as chaves das APIs, edite o arquivo <code className="text-orvya-cyan-400">.env.local</code> no servidor e reinicie.
             Abaixo o status atual:
           </p>
           <div className="space-y-2">
@@ -4007,13 +4007,13 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
     <div className="border border-zinc-700 rounded-lg overflow-hidden bg-zinc-900">
       <div className="flex items-center justify-between p-2 border-b border-zinc-800">
         <div className="flex items-center gap-2">
-          <Icon className="w-4 h-4 text-#00B5EE" />
+          <Icon className="w-4 h-4 text-orvya-cyan-400" />
           <span className="text-xs font-medium text-zinc-200">{titulo}</span>
         </div>
         <button
           onClick={() => aplicarEdicao(operacao)}
           disabled={!!processando}
-          className="text-[10px] px-2 py-0.5 rounded bg-var(--orvya-accent)/20 text-#40C2F0 border border-var(--orvya-accent)/30 hover:bg-var(--orvya-accent)/30 disabled:opacity-50"
+          className="text-[10px] px-2 py-0.5 rounded bg-orvya-cyan-500/20 text-orvya-cyan-300 border border-orvya-cyan-500/30 hover:bg-orvya-cyan-500/30 disabled:opacity-50"
         >
           {processando === operacao ? '⏳ Processando...' : '▶ Aplicar'}
         </button>
@@ -4045,7 +4045,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center">
-          <Sparkles className="w-12 h-12 mx-auto text-#00AFEF mb-3" />
+          <Sparkles className="w-12 h-12 mx-auto text-orvya-cyan-500 mb-3" />
           <h2 className="text-2xl font-bold mb-1">Reconstrução IA FLAT 2D VECTOR</h2>
           <p className="text-sm text-zinc-400">
             Melhore, corrija, expanda ou remova fundo. Veja o preview de cada etapa separadamente.
@@ -4055,7 +4055,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
         {/* Step 1: Upload */}
         {step === 'upload' && !imagem && (
           <div
-            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-var(--orvya-accent)/50 transition-colors cursor-pointer"
+            className="border-2 border-dashed border-zinc-700 rounded-lg p-12 text-center hover:border-orvya-cyan-500/50 transition-colors cursor-pointer"
             onClick={() => {
               const input = document.createElement('input')
               input.type = 'file'
@@ -4156,7 +4156,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
               <Button
                 onClick={() => setStep('vetorizar')}
                 disabled={!!processando}
-                className="flex-1 h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold"
+                className="flex-1 h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold"
               >
                 <Wand2 className="w-4 h-4 mr-2" />
                 PRÓXIMO: VETORIZAR (FLAT 2D)
@@ -4197,7 +4197,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
               <Button
                 onClick={vetorizar}
                 disabled={!!processando}
-                className="flex-1 h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold"
+                className="flex-1 h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold"
               >
                 {processando === 'vetorizar' ? (
                   <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />Gerando preview...</>
@@ -4247,7 +4247,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
             {resultado.stats && (
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-zinc-900 border border-zinc-800 rounded p-3 text-center">
-                  <div className="text-2xl font-bold text-#00B5EE">{resultado.stats.paths}</div>
+                  <div className="text-2xl font-bold text-orvya-cyan-400">{resultado.stats.paths}</div>
                   <div className="text-[10px] text-zinc-500">Paths</div>
                 </div>
                 <div className="bg-zinc-900 border border-zinc-800 rounded p-3 text-center">
@@ -4264,8 +4264,8 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
             {/* Aprovar ou Reiniciar */}
             {resultado.modo === 'preview' ? (
               <div className="space-y-3">
-                <div className="bg-#1C1B38/30 border border-#353375/50 rounded-lg p-3 text-center">
-                  <p className="text-sm text-#80D3F5 mb-1">Preview do vetor gerado! Gostou?</p>
+                <div className="bg-orvya-navy-900/30 border border-orvya-navy-700/50 rounded-lg p-3 text-center">
+                  <p className="text-sm text-orvya-cyan-200 mb-1">Preview do vetor gerado! Gostou?</p>
                   <p className="text-[10px] text-zinc-400">
                     Aprove para converter em alta resolução (5 créditos) ou reinicie
                   </p>
@@ -4299,7 +4299,7 @@ function PaginaReconstruir({ user, setModalAberto }: { user: any; setModalAberto
                   <p className="text-[10px] text-zinc-400">{resultado.creditosUsados} créditos utilizados</p>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  <Button onClick={baixarSVG} className="bg-#00AFEF hover:bg-#0090CC text-white">
+                  <Button onClick={baixarSVG} className="bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white">
                     <Download className="w-4 h-4 mr-1" /> SVG
                   </Button>
                   <Button onClick={baixarPDF} className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100">
@@ -4450,7 +4450,7 @@ function ExtratorStampLabStyle({
     <div className="p-4 space-y-4">
       {step === 'upload' && !imagem && (
         <div
-          className="border-2 border-dashed border-zinc-700 rounded-lg p-8 text-center hover:border-var(--orvya-accent)/50 transition-colors cursor-pointer"
+          className="border-2 border-dashed border-zinc-700 rounded-lg p-8 text-center hover:border-orvya-cyan-500/50 transition-colors cursor-pointer"
           onClick={() => {
             const input = document.createElement('input')
             input.type = 'file'
@@ -4470,7 +4470,7 @@ function ExtratorStampLabStyle({
 
       {identificando && (
         <div className="text-center py-8">
-          <div className="w-10 h-10 mx-auto mb-3 border-4 border-zinc-700 border-t-#00AFEF rounded-full animate-spin" />
+          <div className="w-10 h-10 mx-auto mb-3 border-4 border-zinc-700 border-t-orvya-cyan-500 rounded-full animate-spin" />
           <p className="text-sm text-zinc-300">Identificando elementos da foto...</p>
           <p className="text-[10px] text-zinc-500 mt-1">Isso é grátis · não consome créditos</p>
         </div>
@@ -4489,7 +4489,7 @@ function ExtratorStampLabStyle({
                 >
                   <div className={`px-2 py-1 rounded text-[10px] font-bold border-2 ${
                     el.selecionado
-                      ? 'bg-#00AFEF text-white border-#40C2F0'
+                      ? 'bg-orvya-cyan-500 text-white border-orvya-cyan-300'
                       : 'bg-zinc-800 text-zinc-400 border-zinc-600'
                   }`}>
                     {el.id} {el.selecionado ? '✓' : ''}
@@ -4502,7 +4502,7 @@ function ExtratorStampLabStyle({
           <div>
             <div className="flex items-center justify-between mb-2">
               <Label className="text-xs text-zinc-400 uppercase tracking-wider">Peças da foto</Label>
-              <span className="text-[10px] text-#00B5EE">{selecionados.length} peças escolhidas</span>
+              <span className="text-[10px] text-orvya-cyan-400">{selecionados.length} peças escolhidas</span>
             </div>
 
             {Object.entries(categorias).map(([categoria, els]) => (
@@ -4514,12 +4514,12 @@ function ExtratorStampLabStyle({
                       key={el.id}
                       className={`flex items-center gap-2 p-2 rounded cursor-pointer transition-colors border ${
                         el.selecionado
-                          ? 'bg-var(--orvya-accent)/10 border-var(--orvya-accent)/50'
+                          ? 'bg-orvya-cyan-500/10 border-orvya-cyan-500/50'
                           : 'bg-zinc-800 border-zinc-700 hover:bg-zinc-700'
                       }`}
                     >
-                      <input type="checkbox" checked={el.selecionado} onChange={() => toggleElemento(el.id)} className="accent-#00AFEF" />
-                      <div className="w-5 h-5 rounded bg-#00AFEF text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+                      <input type="checkbox" checked={el.selecionado} onChange={() => toggleElemento(el.id)} className="accent-orvya-cyan-500" />
+                      <div className="w-5 h-5 rounded bg-orvya-cyan-500 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
                         {el.id}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -4539,7 +4539,7 @@ function ExtratorStampLabStyle({
           <Button
             onClick={extrair}
             disabled={extraindo || selecionados.length === 0}
-            className="w-full h-12 bg-#00AFEF hover:bg-#0090CC text-white font-bold text-sm"
+            className="w-full h-12 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white font-bold text-sm"
           >
             {extraindo ? (
               <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />Extraindo...</>
@@ -4565,10 +4565,10 @@ function ExtratorStampLabStyle({
             {resultados.map((el, i) => (
               <div key={i} className="border border-zinc-700 rounded p-2 bg-zinc-800/50">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-5 h-5 rounded bg-#00AFEF text-white text-[10px] font-bold flex items-center justify-center">{i + 1}</div>
+                  <div className="w-5 h-5 rounded bg-orvya-cyan-500 text-white text-[10px] font-bold flex items-center justify-center">{i + 1}</div>
                   {el.cor && <div className="w-4 h-4 rounded border border-zinc-600" style={{ backgroundColor: el.cor }} />}
                   <span className="text-xs text-zinc-200 flex-1 truncate">{el.nome}</span>
-                  <Button onClick={() => baixarElemento(el.nome, el.svg)} size="sm" className="h-6 px-2 bg-#00AFEF hover:bg-#0090CC text-white text-[10px]">
+                  <Button onClick={() => baixarElemento(el.nome, el.svg)} size="sm" className="h-6 px-2 bg-orvya-cyan-500 hover:bg-orvya-cyan-600 text-white text-[10px]">
                     <Download className="w-3 h-3 mr-1" />SVG
                   </Button>
                 </div>
