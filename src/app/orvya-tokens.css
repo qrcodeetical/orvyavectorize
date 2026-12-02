@@ -1,0 +1,130 @@
+/* ============================================================
+   ORVYA Brand & Digital Product System v1.0 — CSS Tokens
+   Paleta derivada do logotipo: Navy #353375 + Ciano #00AFEF
+   ============================================================ */
+
+:root {
+  /* Colors — Brand Navy Scale */
+  --orvya-navy-50: #F4F5F8;
+  --orvya-navy-100: #E4E5ED;
+  --orvya-navy-200: #C9CAD9;
+  --orvya-navy-300: #ADAEBD;
+  --orvya-navy-400: #8E8F9E;
+  --orvya-navy-500: #525368;
+  --orvya-navy-600: #454570;
+  --orvya-navy-700: #353375; /* Primary brand */
+  --orvya-navy-800: #2A2859;
+  --orvya-navy-900: #1C1B38;
+
+  /* Colors — Brand Cyan Scale */
+  --orvya-cyan-50: #E0F4FC;
+  --orvya-cyan-100: #BFE9FA;
+  --orvya-cyan-200: #80D3F5;
+  --orvya-cyan-300: #40C2F0;
+  --orvya-cyan-400: #00B5EE;
+  --orvya-cyan-500: #00AFEF; /* Accent brand */
+  --orvya-cyan-600: #0090CC;
+  --orvya-cyan-700: #0072A3;
+  --orvya-cyan-800: #005478;
+  --orvya-cyan-900: #00364D;
+
+  /* Colors — Neutral Gray Scale (cold bias) */
+  --orvya-white: #FFFFFF;
+  --orvya-gray-50: #FAFAFA;
+  --orvya-gray-100: #F4F4F5;
+  --orvya-gray-200: #E4E4E7;
+  --orvya-gray-300: #D4D4D8;
+  --orvya-gray-400: #A1A1AA;
+  --orvya-gray-500: #71717A;
+  --orvya-gray-600: #52525B;
+  --orvya-gray-700: #3F3F46;
+  --orvya-gray-800: #27272A;
+  --orvya-gray-900: #18181B;
+
+  /* Colors — Semantic */
+  --orvya-success: #10B981;
+  --orvya-success-bg: rgba(16, 185, 129, 0.12);
+  --orvya-warning: #F59E0B;
+  --orvya-warning-bg: rgba(245, 158, 11, 0.12);
+  --orvya-error: #EF4444;
+  --orvya-error-bg: rgba(239, 68, 68, 0.12);
+  --orvya-info: #3B82F6;
+  --orvya-info-bg: rgba(59, 130, 246, 0.12);
+
+  /* Colors — Aliases (semantic usage) */
+  --orvya-text-primary: var(--orvya-navy-700);
+  --orvya-text-secondary: var(--orvya-gray-600);
+  --orvya-text-muted: var(--orvya-gray-500);
+  --orvya-bg-primary: #FFFFFF;
+  --orvya-bg-subtle: var(--orvya-navy-50);
+  --orvya-bg-dark: var(--orvya-navy-900);
+  --orvya-accent: var(--orvya-cyan-500);
+  --orvya-accent-hover: var(--orvya-cyan-600);
+  --orvya-border: var(--orvya-gray-200);
+  --orvya-border-focus: var(--orvya-cyan-500);
+
+  /* Spacing — 4px base */
+  --orvya-sp-0: 0;
+  --orvya-sp-1: 4px;
+  --orvya-sp-2: 8px;
+  --orvya-sp-3: 12px;
+  --orvya-sp-4: 16px;
+  --orvya-sp-5: 20px;
+  --orvya-sp-6: 24px;
+  --orvya-sp-8: 32px;
+  --orvya-sp-10: 40px;
+  --orvya-sp-12: 48px;
+  --orvya-sp-16: 64px;
+  --orvya-sp-20: 80px;
+
+  /* Border radius */
+  --orvya-r-sm: 6px;
+  --orvya-r-md: 10px;
+  --orvya-r-lg: 16px;
+  --orvya-r-xl: 24px;
+  --orvya-r-pill: 999px;
+
+  /* Shadows — navy-based, not pure black */
+  --orvya-sh-sm: 0 1px 2px rgba(53, 51, 117, 0.06), 0 1px 3px rgba(53, 51, 117, 0.08);
+  --orvya-sh-md: 0 2px 8px rgba(53, 51, 117, 0.08), 0 4px 12px rgba(53, 51, 117, 0.06);
+  --orvya-sh-lg: 0 8px 24px rgba(53, 51, 117, 0.10), 0 4px 8px rgba(53, 51, 117, 0.06);
+
+  /* Typography */
+  --orvya-font-sans: 'Inter', sans-serif;
+  --orvya-font-mono: 'JetBrains Mono', monospace;
+
+  /* Motion */
+  --orvya-dur-fast: 150ms;
+  --orvya-dur-default: 200ms;
+  --orvya-dur-slow: 300ms;
+  --orvya-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --orvya-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index */
+  --orvya-z-base: 0;
+  --orvya-z-dropdown: 100;
+  --orvya-z-sticky: 200;
+  --orvya-z-drawer: 300;
+  --orvya-z-modal: 400;
+  --orvya-z-popover: 500;
+  --orvya-z-toast: 600;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --orvya-text-primary: #FFFFFF;
+  --orvya-text-secondary: var(--orvya-gray-400);
+  --orvya-text-muted: var(--orvya-gray-500);
+  --orvya-bg-primary: var(--orvya-navy-900);
+  --orvya-bg-subtle: var(--orvya-navy-800);
+  --orvya-bg-dark: var(--orvya-navy-900);
+  --orvya-border: var(--orvya-navy-600);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
