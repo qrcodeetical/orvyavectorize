@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String?
+  passwordHash String
+  credits      Int            @default(5)
+  plano        String         @default("free") // free | mensal | anual
+  planoAte     DateTime?
+  role         String         @default("user") // user | admin
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  transactions Transaction[]
+  usos         UsoCredito[]
+}
+
+// Transações de pagamento (PIX)
+model Transaction {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  // Tipo: creditos (pacote avulso) | mensal | anual
+  tipo            String
+  // Quantidade de créditos (se for pacote avulso)
+  creditos        Int      @default(0)
+  // Valor em reais (centavos)
+  valorCentavos   Int
+  // Status: pendente | paga | cancelada | expirada
+  status          String   @default("pendente")
+  // Dados do PIX
+  pixCode         String?  // código "copia e cola"
+  pixTxId         String?  // ID da transação no provedor
+  pixQrCode       String?  // base64 do QR code
+  // Dados do webhook (quando confirmado)
+  pagoEm          DateTime?
+  pagadorDoc      String?  // CPF/CNPJ de quem pagou
+  pagadorNome     String?
+  pagadorBanco    String?
+  // Notificação enviada ao desenvolvedor?
+  notificadoDev   Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([pixTxId])
+}
+
+// Registro de uso de créditos (1 por vetorização)
+model UsoCredito {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  // O que foi feito: vetorizar | extrair | separar
+  acao      String
+  // Quantidade de créditos consumidos
+  creditos  Int      @default(1)
+  // Info da imagem processada
+  imagemNome String?
+  camadas   Int?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Configurações do desenvolvedor (notificação PIX)
+model DevConfig {
+  id            String   @id @default("singleton")
+  // Email/telegram/whatsapp para receber notificação de PIX
+  emailNotify   String?
+  telegramChatId String?
+  webhookUrl    String?
+  // Chave PIX do desenvolvedor
+  pixKey        String?
+  pixKeyTipo    String?  // cpf | email | telefone | aleatoria
+  nomeDev       String?
+  cidadeDev     String?
+  updatedAt     DateTime @updatedAt
+}
