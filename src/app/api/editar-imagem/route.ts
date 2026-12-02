@@ -8,9 +8,11 @@ import { removeBackground, isBackgroundRemovalConfigured } from '@/lib/external-
 export const runtime = 'nodejs'
 export const maxDuration = 120
 
+const FLAT_PROMPT = `Redraw this image as a clean FLAT 2D VECTOR illustration. Preserve the original composition, shapes, proportions, typography and details. Use only uniform, solid, fully opaque colors: no gradients, no shadows, no highlights, no textures, no transparency. Crisp edges, smooth contours, pure white background.`
+
 interface EditarRequest {
   imageData: string
-  operacao: 'melhorar' | 'expandir' | 'corrigir' | 'remover_fundo' | 'imaginar_frontal'
+  operacao: 'melhorar' | 'expandir' | 'corrigir' | 'remover_fundo' | 'imaginar_frontal' | 'imaginar_flat'
   // Para expandir: direção e quantidade
   direcao?: 'todos' | 'esquerda' | 'direita' | 'cima' | 'baixo'
   quantidade?: number // em porcentagem (10-100)
@@ -160,6 +162,50 @@ export async function POST(req: NextRequest) {
           const upResult = await upscaleWithRealESRGAN(imgBuffer, { scale: 2 })
           imgBuffer = upResult.buffer
           custoAPI += upResult.cost
+        }
+        break
+      }
+
+      // ===== IMAGINAR COMO VETOR FLAT (cores uniformes) =====
+      case 'imaginar_flat': {
+        const sharp = require('sharp')
+        const apiKey = process.env.OPENAI_API_KEY
+        let done = false
+        if (apiKey && !apiKey.includes('sua-chave')) {
+          try {
+            const form = new FormData()
+            form.append('model', 'gpt-image-1')
+            form.append('prompt', FLAT_PROMPT)
+            form.append('size', 'auto')
+            const png = await sharp(imgBuffer).png().toBuffer()
+            form.append('image', new Blob([new Uint8Array(png)], { type: 'image/png' }), 'image.png')
+            const r = await fetch('https://api.openai.com/v1/images/edits', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${apiKey}` },
+              body: form,
+            })
+            const j: any = await r.json()
+            const b64 = j?.data?.[0]?.b64_json
+            if (r.ok && b64) {
+              imgBuffer = Buffer.from(b64, 'base64')
+              provedorUsado = 'OpenAI gpt-image-1'
+              custoAPI = 0.04
+              done = true
+            } else {
+              console.error('OpenAI image edit falhou:', j?.error?.message || r.status)
+            }
+          } catch (e) {
+            console.error('OpenAI image edit erro:', e)
+          }
+        }
+        if (!done) {
+          // Fallback local: suaviza texturas e reduz para paleta de cores sólidas
+          provedorUsado = 'Local (cores sólidas)'
+          imgBuffer = await sharp(imgBuffer)
+            .flatten({ background: '#ffffff' })
+            .median(5)
+            .png({ palette: true, colours: 12, dither: 0 })
+            .toBuffer()
         }
         break
       }
