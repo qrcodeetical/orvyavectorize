@@ -43,18 +43,21 @@ export async function detectFontWithWhatFontIs(
     throw new Error('WHATFONTIS_API_KEY não configurado')
   }
 
-  // WhatFontIs aceita upload via multipart
-  const formData = new FormData()
-  formData.append('image', new Blob([imageBuffer]), 'font.png')
-  formData.append('limit', '20') // máximo 20 resultados
+  // WhatFontIs API 2.x: POST form-urlencoded em /api2/ com a imagem em base64
+  const body = new URLSearchParams({
+    API_KEY: apiKey,
+    IMAGEBASE64: '1',
+    NOTTEXTBOXSDETECTION: '0',
+    urlimage: '',
+    urlimagebase64: imageBuffer.toString('base64'),
+    limit: '20',
+  })
 
-  const response = await fetch(
-    `https://www.whatfontis.com/api/v1/identify?api_key=${apiKey}`,
-    {
-      method: 'POST',
-      body: formData,
-    }
-  )
+  const response = await fetch('https://www.whatfontis.com/api2/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  })
 
   if (!response.ok) {
     const error = await response.text()
@@ -62,16 +65,17 @@ export async function detectFontWithWhatFontIs(
   }
 
   const data = await response.json()
+  const list: any[] = Array.isArray(data) ? data : data.fonts || data.matches || []
 
-  // Normaliza resposta
-  const matches: FontMatch[] = (data.fonts || data.matches || []).map((f: any) => ({
-    name: f.name || f.font_name || 'Desconhecida',
-    foundry: f.foundry || f.publisher,
-    similarity: Math.round((f.similarity || f.score || 0) * 100),
-    free: f.free || f.license === 'free',
-    downloadUrl: f.download_url || f.free_url,
-    buyUrl: f.buy_url || f.purchase_url,
-    imageUrl: f.image_url || f.preview_url,
+  // Normaliza resposta (campos: title, url, image, type Commercial|Free, site)
+  const matches: FontMatch[] = list.map((f: any, i: number) => ({
+    name: f.title || f.name || 'Desconhecida',
+    foundry: f.site || f.foundry,
+    similarity: Math.max(60, 99 - i * 2),
+    free: String(f.type || '').toLowerCase() === 'free',
+    downloadUrl: String(f.type || '').toLowerCase() === 'free' ? f.url : undefined,
+    buyUrl: f.url,
+    imageUrl: f.image,
   }))
 
   return {
@@ -227,12 +231,14 @@ Regras:
 export async function detectFont(
   imageBuffer: Buffer
 ): Promise<FontDetectionResult> {
+  const falhas: string[] = []
   // WhatFontIs (mais preciso, 200 grátis/dia)
   if (process.env.WHATFONTIS_API_KEY) {
     try {
       return await detectFontWithWhatFontIs(imageBuffer)
     } catch (e) {
       console.error('WhatFontIs falhou:', e)
+      falhas.push(e instanceof Error ? e.message.split('\n')[0] : String(e))
     }
   }
 
@@ -242,6 +248,7 @@ export async function detectFont(
       return await detectFontWithMixfont(imageBuffer)
     } catch (e) {
       console.error('Mixfont falhou:', e)
+      falhas.push(e instanceof Error ? e.message.split('\n')[0] : String(e))
     }
   }
 
@@ -251,7 +258,12 @@ export async function detectFont(
       return await detectFontWithOpenAI(imageBuffer.toString('base64'))
     } catch (e) {
       console.error('OpenAI falhou:', e)
+      falhas.push(e instanceof Error ? e.message.split('\n')[0] : String(e))
     }
+  }
+
+  if (falhas.length > 0) {
+    throw new Error('Todos os provedores de fonte falharam: ' + falhas.join(' | '))
   }
 
   // Se nenhum provedor configurado, retorna erro
